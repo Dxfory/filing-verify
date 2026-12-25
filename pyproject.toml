@@ -1,0 +1,63 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "filing-verify"
+version = "0.1.0"
+description = "Offline citation and numeric checks for local financial filings."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+authors = [{ name = "filing-verify contributors" }]
+keywords = ["filings", "citations", "verification", "offline"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Typing :: Typed",
+]
+dependencies = [
+    "pypdf>=4.0.0",
+]
+
+[project.optional-dependencies]
+pdfplumber = ["pdfplumber>=0.11.0"]
+rapidfuzz = ["rapidfuzz>=3.0.0"]
+
+[project.scripts]
+filing-verify = "filing_verify.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/filing_verify"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"examples/sample_filing.md" = "filing_verify/examples/sample_filing.md"
+"examples/sample_claims.json" = "filing_verify/examples/sample_claims.json"
+"examples/sample_claims.md" = "filing_verify/examples/sample_claims.md"
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/LICENSE",
+    "/README.md",
+    "/CONTRIBUTING.md",
+    "/pyproject.toml",
+    "/src",
+    "/examples",
+    "/docs",
+    "/tests",
+    "/.github",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"

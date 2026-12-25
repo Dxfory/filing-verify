@@ -1,0 +1,37 @@
+{
+  "claims": [
+    {
+      "id": "gc-yoy-28",
+      "claim": "Greater China net sales increased 28% year over year, from 64,377 to 82,378.",
+      "quote": "Greater China | 82,378 | 64,377 | 28%",
+      "expected_numbers": ["82,378", "64,377", "28%"],
+      "yoy_check": {
+        "current": 82378,
+        "prior": 64377,
+        "reported": "28%"
+      }
+    },
+    {
+      "id": "altered-gc-number",
+      "claim": "Greater China net sales were 92,378 in fiscal 2026.",
+      "quote": "Greater China | 92,378 | 64,377 | 28%",
+      "expected_numbers": ["92,378"]
+    },
+    {
+      "id": "broad-growth",
+      "claim": "All product categories grew",
+      "quote": "Net sales by category for fiscal 2026 and 2025 were as follows (dollars in millions):",
+      "require_positive_lines": ["Devices", "Computers", "Tablets", "Wearables", "Services"]
+    },
+    {
+      "id": "cn-broad-growth",
+      "claim": "各产品线全面增长",
+      "quote": "| Tablets | 26,694 | 26,694 | — % |"
+    },
+    {
+      "id": "lisbon-campus",
+      "claim": "The company opened a research campus in Lisbon.",
+      "quote": "research campus in Lisbon"
+    }
+  ]
+}
